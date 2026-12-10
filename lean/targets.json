@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065348-1B76-GoelOQ2WitnessingPrimeUniqueness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{m+2}=F_{m+1}+F_m$. For a positive integer $n$, the Pisano period $\\pi(n)$ is the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every integer $m\\ge 0$. For a prime $p$, the rank of apparition $z(p)$ is the least positive integer $j$ such that $p\\mid F_j$.\n\nGive a uniform, purely algebraic proof that for every integer $k\\ge 4$ and every odd prime $q\\ne 5$, there is no prime $p=kq+1$ for which $z(p)\\mid\\pi(q)$.",
+          "title": "Goel’s OQ2 on Uniqueness of the Witnessing Prime",
+          "value": "A uniform proof would extend the uniqueness result of Theorem 4.2 to every multiplier $k\\ge 4$."
+        },
+        "zh": {
+          "statement": "设 $(F_m)_{m\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{m+2}=F_{m+1}+F_m$。对正整数 $n$，皮萨诺周期 $\\pi(n)$ 是使每个非负整数 $m$ 都满足 $F_{m+t}\\equiv F_m\\pmod n$ 的最小正整数 $t$。对素数 $p$，出现秩 $z(p)$ 是使 $p\\mid F_j$ 成立的最小正整数 $j$。\n\n请给出统一的纯代数证明，说明对每个整数 $k\\ge 4$ 和每个满足 $q\\ne 5$ 的奇素数 $q$，都不存在满足 $z(p)\\mid\\pi(q)$ 的素数 $p=kq+1$。",
+          "title": "Goel 的见证素数唯一性问题（OQ2）",
+          "value": "统一证明将把定理 4.2 的唯一性结果推广到每个满足 $k\\ge 4$ 的乘数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aradhya Goel"
+        ],
+        "locator": "arXiv:2604.17847v3, §10, p. 10, OQ2. See §1, p. 1 for definitions and §4, pp. 3–5, Theorem 4.2 and its remarks for the partial result.",
+        "path": "README.md",
+        "prior_credit": "Aradhya Goel poses OQ2. Theorem 4.2 reports algebraic exclusions for $4\\le k\\le 12$, deterministic checks for $14\\le k\\le 31$, and incomplete computational evidence for $32\\le k\\le 100$. The remark on p. 4 gives $q=5$, $p=41$, $k=8$ as an exception with $z(41)=\\pi(5)=20$. Theorem 9.1(b) specializes to the unbounded uniqueness claim at $P=1$, $Q=-1$. Section 9 invokes the earlier proofs, and §10 explicitly asks for the uniform proof.",
+        "revision": "c3d032bd01040f79f4df84f73aebdacfa7acd027",
+        "sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a"
+      },
+      "state": "preparing",
+      "target_digest": "8a1ba9e15a84db946a8b1a72c59055dd218ecc0c0e3b8d3741c20f27ff06d3c5"
+    }
+  }
 }
