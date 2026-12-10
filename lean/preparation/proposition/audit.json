@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is present in the sequence and the period test. The separate rank and period definitions require the candidates j and t to be positive.",
+      "clause": "fibonacci-sequence",
+      "conclusion": "Both the remainder equation for a period and the divisibility test for the rank use the terms of this same Fibonacci sequence.",
+      "definitions": "Mathlib Nat.fib is the standard sequence with F₀=0 and F₁=1 and with each subsequent term equal to the sum of the preceding two.",
+      "dependencies": "Both target definitions use Mathlib Nat.fib directly. The standard Fibonacci specialization is described in Goel §9 at P=1 and Q=−1.",
+      "hypotheses": "The Fibonacci construction uses no prime hypothesis. Primality and modulus conditions enter at the later uses of the sequence.",
+      "nonvacuity": "The two initial values and recurrence determine a term at every natural index, including m and m+t in the period equation.",
+      "quantifiers": "The recurrence and initial values specify the terms for every nonnegative index. The period test quantifies over all such indices in Lean.",
+      "scope_and_credit": "The sequence is the ordinary Fibonacci sequence used by Goel in §1 and OQ2. Its recurrence is specified in both localized statements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality 0<t excludes the zero shift. The target only evaluates the period at eligible primes, including q=3 and excluding q=5.",
+      "clause": "pisano-period",
+      "conclusion": "The target uses the least positive scalar period of the entire Fibonacci residue sequence as the quantity on the right of divisibility.",
+      "definitions": "For a positive modulus n, equality of the two natural remainders is exactly the stated congruence. The infimum of the inhabited positive set is its least element.",
+      "dependencies": "Mathlib supplies Nat.fib, natural remainders and sInf. The finite pair return justifies selecting a least period at the positive moduli in the target.",
+      "hypotheses": "The prose defines the period for positive moduli. The target uses it at the prime q, whose positivity follows from the prime hypothesis.",
+      "nonvacuity": "The transition (a,b) ↦ (b,a+b) is invertible by (u,v) ↦ (v−u,u) modulo a positive modulus. On the finite pair set the initial pair returns after a positive time, giving a scalar period.",
+      "quantifiers": "The period set ranges over positive natural t and tests the congruence at each index m in the natural numbers, including m=0.",
+      "scope_and_credit": "This is the Pisano period of the Fibonacci residues in Goel §1, with the same least-period convention as the period used in Lemma 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict j>0 condition excludes F₀=0. The target retains every p meeting its primality and linear-form requirements.",
+      "clause": "rank-of-apparition",
+      "conclusion": "The minimum index enters as the divisor in the exclusion. The rank definition agrees with the p∣F_j condition in Goel §1.",
+      "definitions": "Divisibility p∣Nat.fib j expresses a zero residue modulo p, and sInf takes the least positive index from that set.",
+      "dependencies": "The definition uses Mathlib Nat.fib, divisibility in ℕ, and sInf on ℕ. Goel §1 expressly records existence of the rank at every prime.",
+      "hypotheses": "The source states the rank for primes. The main implication calls the rank only at p under its explicitly required primality.",
+      "nonvacuity": "A positive return of the Fibonacci residue pair modulo p gives a positive j with residue F_j equal to zero, so the rank set is inhabited.",
+      "quantifiers": "The set for the rank ranges over positive natural indices j. Its least member is chosen separately for each prime p under consideration.",
+      "scope_and_credit": "The definition follows the least-positive-zero convention in Goel §1. The rank is evaluated at the candidate prime p in the OQ2 clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bound includes k=4 and the domain includes q=3. Odd k makes kq+1 an even integer greater than 2 and is already ruled out by p.Prime.",
+      "clause": "prime-domain",
+      "conclusion": "The domain identifies the triples to which the conclusion applies. For each admissible k and q, it restricts the candidate witness to the prime kq+1.",
+      "definitions": "Prime and Odd express the prime and parity requirements on q. The equation p=k*q+1 expresses the linear form with natural multiplication.",
+      "dependencies": "The domain uses elementary order, multiplication, Odd and Nat.Prime from Mathlib. It requires no extra primality or residue condition.",
+      "hypotheses": "The hypotheses require 4≤k, primality and oddness of q, q≠5, primality of p and equality to k*q+1. Integer k≥4 has a unique natural representative.",
+      "nonvacuity": "The domain allows actual prime triples, for example (k,q,p)=(4,3,13). Thus the main implication has instances with all hypotheses satisfied.",
+      "quantifiers": "Lean universally binds k, q and p. Each implication hypothesis describes exactly the triples over which the source requests the exclusion.",
+      "scope_and_credit": "These are the hypotheses of Goel’s OQ2 and the relevant portion of Theorem 4.2. Goel’s example p=41 at k=8 and q=5 explains the exclusion of q=5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause permits k=4 and q=3 and excludes q=5. The multiplier k=2 belongs to the preceding uniqueness result and is outside the OQ2 range.",
+      "clause": "uniform-exclusion",
+      "conclusion": "The final negation is ¬(zeroRank p ∣ pisanoPeriod q), so a proof would exclude precisely the prime witness in the source. A disproof would give the opposite classical existence statement.",
+      "definitions": "The divisor is the least positive zero rank of p and the dividend is the least positive Fibonacci period modulo q. The two Lean definitions supply these exact quantities.",
+      "dependencies": "The proposition uses the two frozen definitions and elementary natural-number predicates. Its Lean statement expresses the mathematical exclusion, while the source asks for a uniform purely algebraic proof in prose.",
+      "hypotheses": "The implication is conditional on k≥4, q odd prime distinct from 5, p prime, and p=kq+1. It imposes no bound above k and no Sophie Germain assumption on q.",
+      "nonvacuity": "The eligible triple (4,3,13) confirms the antecedents can hold, and the period and rank are positive quantities for its prime arguments.",
+      "quantifiers": "For every eligible k and q, the paper excludes existence of a prime p of the stated form with the divisibility property. Quantifying all p with those antecedents is logically equivalent.",
+      "scope_and_credit": "Goel poses OQ2 in §10 of v3. Theorem 4.2 reports finite coverage, and §9 invokes the preceding proofs for its Lucas analogue. Its unbounded wording supplies no full proof of the Fibonacci specialization in this version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "365085b1d45eadad44e77f1a60d847c0497af06ac450fa564066eb61c129b770",
+  "repository": "lean4human/L4H-20261210-065348-1B76-GoelOQ2WitnessingPrimeUniqueness",
+  "reviewer_operation": "site-review-rJqLKvrjj4fvSYUMrKXSLsOFozWGiECyBd8Y1PzsRmM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five quoted clauses cover the initial values and recurrence, the least positive period, the least positive rank, the complete multiplier and prime domain, and the exclusion of the prime witness. Goel §1 supplies the period and rank definitions and §10 gives the complete unbounded exclusion and requested method. The prose retains the uniform purely algebraic requirement, and the Lean proposition encodes the corresponding universal mathematical claim.",
+  "source_digest": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a",
+  "target_id": "proposition"
+}
