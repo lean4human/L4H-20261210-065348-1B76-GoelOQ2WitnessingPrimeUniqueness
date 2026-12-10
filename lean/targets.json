@@ -24,6 +24,30 @@
           "value": "统一证明将把定理 4.2 的唯一性结果推广到每个满足 $k\\ge 4$ 的乘数。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound includes k=4 and q=3 remains eligible. The paper’s q=5, k=8, p=41 example has z(41)=π(5)=20 and is explicitly excluded by the hypothesis q≠5.",
+        "correspondence": {
+          "conclusion": "The negated proposition z(p)∣π(q) under these antecedents excludes exactly the existential witness prohibited by OQ2.",
+          "correspondence": "The README and both localized statements impose the same prime and multiplier conditions. The two least positive definitions and the universal implication preserve the paper’s objects, quantifiers and divisibility direction.",
+          "definitions": "Mathlib Nat.fib supplies the stated initial values and recurrence. The two sInf definitions select the least positive shift preserving every residue and the least positive Fibonacci index divisible by the given prime.",
+          "hypotheses": "The Lean antecedents express k≥4, q an odd prime distinct from 5, and p a prime with p=kq+1. Natural k covers all eligible integers because the lower bound is positive.",
+          "reviewer": "site-review-rJqLKvrjj4fvSYUMrKXSLsOFozWGiECyBd8Y1PzsRmM",
+          "scope": "The source requests a uniform purely algebraic argument in prose. The target formalizes the full unbounded exclusion in §10, with finite-range background in §4 and the unproved unbounded wording of the Lucas specialization in §9.",
+          "source_statement": "Goel’s §10 OQ2 asks for one purely algebraic proof excluding every prime of the form p=kq+1 with z(p) dividing π(q), for all k≥4 and all odd primes q≠5."
+        },
+        "dependencies": "The declaration imports Mathlib and uses Nat.fib, natural remainders and divisibility, sInf and elementary primality and parity predicates. It has no dependency on a separate solution declaration.",
+        "domains": "The eligible integers k≥4 correspond exactly to the natural k passing the Lean bound. The primes and the Fibonacci indices have their standard natural-number domains.",
+        "evidence": {
+          "audit_sha256": "0c2547d7220646bf64994e687350d73eda5ffbff1848873a3f35b072d9c0527b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "365085b1d45eadad44e77f1a60d847c0497af06ac450fa564066eb61c129b770"
+        },
+        "nonvacuity": "The triple (4,3,13) satisfies the antecedents. The finite invertible Fibonacci pair transition modulo a positive n yields a positive return and a positive zero index at the relevant moduli.",
+        "preparer": "site-publication-c3d032bd01040f79f4df84f73aebdacfa7acd027",
+        "reviewer": "site-review-rJqLKvrjj4fvSYUMrKXSLsOFozWGiECyBd8Y1PzsRmM",
+        "source_sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a",
+        "target_digest": "8a1ba9e15a84db946a8b1a72c59055dd218ecc0c0e3b8d3741c20f27ff06d3c5"
+      },
       "source": {
         "authors": [
           "Aradhya Goel"
@@ -34,7 +58,7 @@
         "revision": "c3d032bd01040f79f4df84f73aebdacfa7acd027",
         "sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a1ba9e15a84db946a8b1a72c59055dd218ecc0c0e3b8d3741c20f27ff06d3c5"
     }
   }
