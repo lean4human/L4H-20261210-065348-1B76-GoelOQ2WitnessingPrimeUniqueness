@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{m+2}=F_{m+1}+F_m$.",
+      "id": "fibonacci-sequence",
+      "lean_fragment": "Nat.fib (m + t) % n = Nat.fib m % n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, the Pisano period $\\pi(n)$ is the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every integer $m\\ge 0$.",
+      "id": "pisano-period",
+      "lean_fragment": "sInf {t : ℕ | 0 < t ∧ ∀ m : ℕ, Nat.fib (m + t) % n = Nat.fib m % n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, the rank of apparition $z(p)$ is the least positive integer $j$ such that $p\\mid F_j$.",
+      "id": "rank-of-apparition",
+      "lean_fragment": "sInf {j : ℕ | 0 < j ∧ p ∣ Nat.fib j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The multiplier $k$ is an integer with $k\\ge 4$. The number $q$ is an odd prime distinct from $5$, and $p=kq+1$ is prime.",
+      "id": "prime-domain",
+      "lean_fragment": "∀ k q p : ℕ, 4 ≤ k → q.Prime → Odd q → q ≠ 5 →\n    p.Prime → p = k * q + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform, purely algebraic proof that for every integer $k\\ge 4$ and every odd prime $q\\ne 5$, there is no prime $p=kq+1$ for which $z(p)\\mid\\pi(q)$.",
+      "id": "uniform-exclusion",
+      "lean_fragment": "∀ k q p : ℕ, 4 ≤ k → q.Prime → Odd q → q ≠ 5 →\n    p.Prime → p = k * q + 1 → ¬ (GoelOQ2.zeroRank p ∣ GoelOQ2.pisanoPeriod q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3d032bd01040f79f4df84f73aebdacfa7acd027",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the exclusion of prime witnesses using the least positive Fibonacci period and the least positive zero index. The bilingual statement retains the request for a uniform, purely algebraic proof.",
+      "credit": "Aradhya Goel posed OQ2 in §10 of arXiv:2604.17847v3. The same paper gives the definitions in §1 and records the partial uniqueness work in Theorem 4.2.",
+      "motivation": "Goel’s uniqueness argument gives an algebraic exclusion through multiplier 12, supplemented by deterministic checks through 31 and incomplete evidence through 100. OQ2 asks for a uniform algebraic argument across the unbounded range.",
+      "statement": "Let $(F_m)_{m\\ge 0}$ be the Fibonacci sequence with $F_0=0$, $F_1=1$, and $F_{m+2}=F_{m+1}+F_m$. For a positive integer $n$, the Pisano period $\\pi(n)$ is the least positive integer $t$ such that $F_{m+t}\\equiv F_m\\pmod n$ for every integer $m\\ge 0$. For a prime $p$, the rank of apparition $z(p)$ is the least positive integer $j$ such that $p\\mid F_j$.\n\nGive a uniform, purely algebraic proof that for every integer $k\\ge 4$ and every odd prime $q\\ne 5$, there is no prime $p=kq+1$ for which $z(p)\\mid\\pi(q)$.",
+      "title": "Goel’s OQ2 on Uniqueness of the Witnessing Prime"
+    },
+    "zh": {
+      "contribution": "冻结命题用最小正周期和最小正零项指标表述见证素数的排除。双语题面同时保留统一纯代数证明的要求。",
+      "credit": "Aradhya Goel 在 arXiv:2604.17847v3 第 10 节提出 OQ2，第 1 节给出定义，定理 4.2 记录有限范围的唯一性结果。",
+      "motivation": "Goel 对乘数至 12 给出代数排除，至 31 给出确定性核查，并报告至 100 的不完备计算证据。OQ2 要求覆盖整个无上界范围的统一代数论证。",
+      "statement": "设 $(F_m)_{m\\ge 0}$ 为斐波那契数列，其中 $F_0=0$、$F_1=1$，且 $F_{m+2}=F_{m+1}+F_m$。对正整数 $n$，皮萨诺周期 $\\pi(n)$ 是使每个非负整数 $m$ 都满足 $F_{m+t}\\equiv F_m\\pmod n$ 的最小正整数 $t$。对素数 $p$，出现秩 $z(p)$ 是使 $p\\mid F_j$ 成立的最小正整数 $j$。\n\n请给出统一的纯代数证明，说明对每个整数 $k\\ge 4$ 和每个满足 $q\\ne 5$ 的奇素数 $q$，都不存在满足 $z(p)\\mid\\pi(q)$ 的素数 $p=kq+1$。",
+      "title": "Goel 的见证素数唯一性问题（OQ2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065348-1B76-GoelOQ2WitnessingPrimeUniqueness",
+  "review_scope": {
+    "boundary_cases": "The bound includes k=4 and q=3 remains eligible. The paper’s q=5, k=8, p=41 example has z(41)=π(5)=20 and is explicitly excluded by the hypothesis q≠5.",
+    "correspondence": {
+      "conclusion": "The negated proposition z(p)∣π(q) under these antecedents excludes exactly the existential witness prohibited by OQ2.",
+      "correspondence": "The README and both localized statements impose the same prime and multiplier conditions. The two least positive definitions and the universal implication preserve the paper’s objects, quantifiers and divisibility direction.",
+      "definitions": "Mathlib Nat.fib supplies the stated initial values and recurrence. The two sInf definitions select the least positive shift preserving every residue and the least positive Fibonacci index divisible by the given prime.",
+      "hypotheses": "The Lean antecedents express k≥4, q an odd prime distinct from 5, and p a prime with p=kq+1. Natural k covers all eligible integers because the lower bound is positive.",
+      "reviewer": "site-review-rJqLKvrjj4fvSYUMrKXSLsOFozWGiECyBd8Y1PzsRmM",
+      "scope": "The source requests a uniform purely algebraic argument in prose. The target formalizes the full unbounded exclusion in §10, with finite-range background in §4 and the unproved unbounded wording of the Lucas specialization in §9.",
+      "source_statement": "Goel’s §10 OQ2 asks for one purely algebraic proof excluding every prime of the form p=kq+1 with z(p) dividing π(q), for all k≥4 and all odd primes q≠5."
+    },
+    "dependencies": "The declaration imports Mathlib and uses Nat.fib, natural remainders and divisibility, sInf and elementary primality and parity predicates. It has no dependency on a separate solution declaration.",
+    "domains": "The eligible integers k≥4 correspond exactly to the natural k passing the Lean bound. The primes and the Fibonacci indices have their standard natural-number domains.",
+    "nonvacuity": "The triple (4,3,13) satisfies the antecedents. The finite invertible Fibonacci pair transition modulo a positive n yields a positive return and a positive zero index at the relevant moduli.",
+    "preparer": "site-publication-c3d032bd01040f79f4df84f73aebdacfa7acd027",
+    "reviewer": "site-review-rJqLKvrjj4fvSYUMrKXSLsOFozWGiECyBd8Y1PzsRmM",
+    "source_sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a",
+    "target_digest": "8a1ba9e15a84db946a8b1a72c59055dd218ecc0c0e3b8d3741c20f27ff06d3c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aradhya Goel"
+    ],
+    "locator": "arXiv:2604.17847v3, §10, p. 10, OQ2. See §1, p. 1 for definitions and §4, pp. 3–5, Theorem 4.2 and its remarks for the partial result.",
+    "path": "README.md",
+    "prior_credit": "Aradhya Goel poses OQ2. Theorem 4.2 reports algebraic exclusions for $4\\le k\\le 12$, deterministic checks for $14\\le k\\le 31$, and incomplete computational evidence for $32\\le k\\le 100$. The remark on p. 4 gives $q=5$, $p=41$, $k=8$ as an exception with $z(41)=\\pi(5)=20$. Theorem 9.1(b) specializes to the unbounded uniqueness claim at $P=1$, $Q=-1$. Section 9 invokes the earlier proofs, and §10 explicitly asks for the uniform proof.",
+    "revision": "c3d032bd01040f79f4df84f73aebdacfa7acd027",
+    "sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a"
+  },
+  "source_digest": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a",
+  "sources": {
+    "README.md": {
+      "sha256": "c4ff7824f8c08d4c78c3dc2ad0b155f5ee951bb5cade92fdaca484e9ed263b5a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The least positive period of the Fibonacci sequence modulo n. -/\nnoncomputable def GoelOQ2.pisanoPeriod (n : ℕ) : ℕ :=\n  sInf {t : ℕ | 0 < t ∧ ∀ m : ℕ, Nat.fib (m + t) % n = Nat.fib m % n}\n\n/-- The least positive Fibonacci index with a term divisible by p. -/\nnoncomputable def GoelOQ2.zeroRank (p : ℕ) : ℕ :=\n  sInf {j : ℕ | 0 < j ∧ p ∣ Nat.fib j}\n\n/-- Goel, arXiv:2604.17847v3, §10, OQ2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k q p : ℕ, 4 ≤ k → q.Prime → Odd q → q ≠ 5 →\n    p.Prime → p = k * q + 1 → ¬ (GoelOQ2.zeroRank p ∣ GoelOQ2.pisanoPeriod q)\n",
+    "state": "preparing",
+    "target_digest": "8a1ba9e15a84db946a8b1a72c59055dd218ecc0c0e3b8d3741c20f27ff06d3c5"
+  },
+  "target_id": "proposition"
+}
